@@ -1,0 +1,19 @@
+services:
+  readeck-ai:
+    build: .
+    container_name: readeck-ai
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      OLLAMA_URL: "http://<YOUR_SERVER_IP>:11434"
+      OLLAMA_MODEL: "muse-glimmer-1.5:latest"
+      READECK_INTERNAL_URL: "http://<YOUR_SERVER_IP>:8000"
+      READECK_PUBLIC_URL: "http://<YOUR_SERVER_IP>:8000"
+      READECK_TOKEN: "<YOUR_READECK_API_TOKEN>"
+      ONTOLOGY_PATH: "/data/ontology.json"
+    volumes:
+      - ontology_data:/data
+
+volumes:
+  ontology_data:
